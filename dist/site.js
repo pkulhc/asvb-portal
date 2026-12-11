@@ -104,7 +104,7 @@ if (copyChips.length) {
     chip.hidden = false;
     chip.addEventListener('click', async () => {
       const value = chip.dataset.copy;
-      const container = chip.closest('.contact-panel, .sponsor-contact');
+      const container = chip.closest('.contact-panel, .sponsor-contact, .sponsor-enquiry');
       const feedback = container?.querySelector('.copy-feedback');
       let ok = false;
       try {

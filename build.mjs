@@ -497,6 +497,15 @@ function meeting(v) {
   </main>`;
 }
 
+function sponsorContactDetails(v) {
+  const { t } = v;
+  return `<dl class="sponsor-contact-details">
+    <dt>${t('邮箱','Email')}</dt><dd><span>${secretariat}</span>${copyChip(v,secretariat,t('复制邮箱','Copy email'))}</dd>
+    <dt>${t('微信','WeChat')}</dt><dd><span>${wechat}</span>${copyChip(v,wechat,t('复制微信号','Copy WeChat ID'))}</dd>
+  </dl>
+  <p class="copy-feedback" role="status"></p>`;
+}
+
 function sponsorship(v) {
   const { t, c, root } = v;
   const previous = records.find(r=>r.id==='singapore-2026');
@@ -529,7 +538,12 @@ function sponsorship(v) {
       </div></div></section>
     <div class="wrap sponsor-layout"><div class="sponsor-main">
       <section class="sponsor-options" aria-labelledby="opportunities"><h2 id="opportunities">${t('合作方式','Ways to participate')}</h2>
-        ${options.map(o=>`<article><h3>${o.title}</h3><div><p>${o.detail}</p><a class="btn btn-outline btn-small" href="#enquiries">${icon('chat')}${o.action}</a></div></article>`).join('')}
+        ${options.map(o=>`<article><h3>${o.title}</h3><div><p>${o.detail}</p>
+          <details class="sponsor-enquiry">
+            <summary class="btn btn-outline btn-small">${icon('chat')}${o.action}</summary>
+            <div>${sponsorContactDetails(v)}</div>
+          </details>
+        </div></article>`).join('')}
         <p class="notice">${t('本届赞助档位、展位规格、费用及对应权益将在会场与预算确认后由大会秘书处提供。现阶段请通过秘书处单独洽谈。','Sponsorship levels, stand dimensions, costs and benefits for this meeting will be provided by the secretariat once the venue and budget are confirmed. For now, please contact the secretariat directly.')}</p></section>
       <section class="sponsor-steps" aria-labelledby="process"><h2 id="process">${t('洽谈流程','How it works')}</h2>
         <ol>${steps.map(([h,p],i)=>`<li><b>${i+1}</b><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></section>
@@ -539,13 +553,9 @@ function sponsorship(v) {
           <p>${t('上一届新加坡会议约 200 名参会者在两个会场交流，现场展示壁报 45 份。','At the previous meeting in Singapore, around 200 participants gathered across two venues and 45 posters were presented.')} ${cite(route(previous.id),t('新加坡 2026 回顾','Singapore 2026 recap'))}</p></div>
           <figure><img loading="lazy" width="1280" height="873" src="${root}assets/singapore-meeting-desk.webp" alt="${t('第十一届会议 MD11 报告厅外的会议指引与资料台','Meeting signage and information desk outside the MD11 Auditorium at the 11th meeting')}"><figcaption>${t('第十一届会议会场外资料台 · 新加坡，2026','Information desk at the 11th meeting · Singapore, 2026')}</figcaption></figure></div></section>
     </div>
-      <aside id="enquiries" class="sponsor-contact" tabindex="-1" aria-labelledby="enquiries-title"><h2 id="enquiries-title">${t('大会秘书处','Meeting secretariat')}</h2>
+      <aside id="enquiries" class="sponsor-contact" tabindex="-1" aria-labelledby="enquiries-title"><h2 id="enquiries-title">${t('赞助与展位咨询','Sponsorship and exhibition enquiries')}</h2>
         <p class="sponsor-person"><strong>${t('鲁昊骋','Haocheng Lu')}</strong><span>${t('大会秘书长／会务联系人','Conference Secretary-General / Conference Contact')}</span></p>
-        <dl>
-          <dt>${t('邮箱','Email')}</dt><dd><span>${secretariat}</span>${copyChip(v,secretariat,t('复制邮箱','Copy email'))}</dd>
-          <dt>${t('微信','WeChat')}</dt><dd><span>${wechat}</span>${copyChip(v,wechat,t('复制微信号','Copy WeChat ID'))}</dd>
-        </dl>
-        <p class="copy-feedback" role="status"></p>
+        ${sponsorContactDetails(v)}
         <p class="note">${t('可以复制地址到常用邮箱（含网页版）发信，或在微信里搜索上方微信号。','Paste the address into your usual email service, including webmail, or search for the ID in WeChat.')}</p>
         <details class="disclosure">
           <summary>${t('用邮件应用写信','Compose in a mail app')}</summary>
