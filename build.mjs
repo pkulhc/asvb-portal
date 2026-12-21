@@ -107,7 +107,7 @@ function footer(v) {
         <a href="${root}downloads/ASVB-membership-application.docx" download>${t('会员登记表','Membership form')}</a>
       </nav>
       <div class="footer-contact">
-        <span>${t('学会与大会秘书处','Secretariat')}</span>
+        <span>${v.page === 'sponsorship' ? t('学会与会务咨询','General meeting enquiries') : t('学会与大会秘书处','Secretariat')}</span>
         <a href="mailto:${secretariat}">${secretariat}</a>
         <span>${t('微信','WeChat')} · ${wechat}</span>
       </div>
@@ -161,13 +161,52 @@ const meetingFacts = (v) => [
   ['lectern', v.t('交流形式','Format'), v.t('大会报告 · 青年学者论坛 · 壁报交流','Lectures · Young Scholar Forum · Posters')]
 ];
 
+const sponsorPhone = '13009235132';
+const sponsorName = v => v.t('丁莲','Ms. Lian Ding');
+
+function sponsorshipPackages(v) {
+  const { t } = v;
+  const talk = t('10 分钟专题报告机会（可选）','10-minute thematic presentation (optional)');
+  const booth = t('标准展位 1 个（2 天）','One standard booth for 2 days');
+  const inserts = t('企业宣传资料入袋','Inclusion of promotional materials in delegate bags');
+  const video = t('会议前及茶歇期间企业宣传视频播放','Promotional video playback before the conference and during breaks');
+  return [
+    {
+      title: t('独家赞助','Exclusive Sponsorship'), amount: t('人民币 5 万元','RMB 50,000'), places: t('限 1 家','1 sponsor'),
+      benefits: [
+        t('大会晚宴独家冠名权','Exclusive naming rights for the Conference Banquet'),
+        talk, booth,
+        t('所有宣传材料（背景板等）首要位置 Logo 展示','Premier logo placement on all promotional materials, including the conference backdrop'),
+        inserts, video,
+        t('定制参会证挂绳（印有企业 Logo）',"Custom conference badge lanyards with the sponsor's logo")
+      ]
+    },
+    {
+      title: t('大会赞助','Meeting Sponsorship'), amount: t('人民币 3 万元','RMB 30,000'), places: t('限 3 家','3 sponsors'),
+      benefits: [
+        talk, booth,
+        t('所有宣传材料显著位置 Logo 展示','Prominent logo placement on all promotional materials'),
+        inserts, video
+      ]
+    },
+    {
+      title: t('展位赞助','Booth Sponsorship'), amount: t('人民币 2 万元','RMB 20,000'), places: t('限 15 家','15 sponsors'),
+      benefits: [booth, t('所有宣传材料 Logo 展示','Logo listing on all promotional materials')]
+    }
+  ];
+}
+
+function sponsorSummary(v) {
+  return sponsorshipPackages(v).map(o => `${o.title} <span class="nowrap">${o.amount}</span>`).join(v.t('　·　',' · '));
+}
+
 function enquiry(v, kind) {
   const zh = { sponsor: ['会议赞助咨询','我们希望支持的活动或合作设想是……'], booth: ['展位合作咨询','我们拟展示的产品、技术或服务是……'] }[kind];
   const en = { sponsor: ['Sponsorship enquiry','We are interested in supporting…'], booth: ['Exhibition enquiry','We would like to exhibit…'] }[kind];
   const subject = v.t(`澳门 ASVB 2027 · ${zh[0]}`,`ASVB Macao 2027 | ${en[0]}`);
   const body = v.t(
-    `大会秘书处老师，您好！\r\n\r\n我是[单位名称]的[姓名]。${zh[1]}\r\n\r\n欢迎通过[邮箱或电话]与我联系。`,
-    `Dear Meeting Secretariat,\r\n\r\nMy name is [name] and I represent [organization]. ${en[1]}\r\n\r\nYou can reach me at [email or phone].`
+    `丁莲老师，您好！\r\n\r\n我是[单位名称]的[姓名]。${zh[1]}\r\n\r\n欢迎通过[邮箱或电话]与我联系。`,
+    `Dear Ms. Ding,\r\n\r\nMy name is [name] and I represent [organization]. ${en[1]}\r\n\r\nYou can reach me at [email or phone].`
   );
   return `mailto:${secretariat}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -219,7 +258,7 @@ function home(v) {
       <a href="${href('macao-2027.html')}"><small>01 · ${t('第十二届会议','12th meeting')}</small><b>${t('澳门 2027 会议信息','Macao 2027 meeting')} ${icon('arrowRight')}</b><span>${t('日程、回执、摘要、住宿交通与联系','Programme, forms, abstracts, travel and contacts')}</span></a>
       <a href="${href('society.html')}"><small>02 · ${t('学会','The Society')}</small><b>${t('学会沿革与理事会','Society & governance')} ${icon('arrowRight')}</b><span>${t('宗旨、2004–2027 会议沿革与理事会名录','Mission, 2004–2027 timeline and Council roster')}</span></a>
       <a href="${href('society.html#membership')}"><small>03 · ${t('会员','Membership')}</small><b>${t('学会会员与入会申请','Membership & apply')} ${icon('arrowRight')}</b><span>${t('198 名在册会员分布与中英文登记表下载','198 registered members and bilingual application form')}</span></a>
-      <a href="${href('sponsorship.html')}"><small>04 · ${t('合作','Partners')}</small><b>${t('赞助招商与展位合作','Sponsorship')} ${icon('arrowRight')}</b><span>${t('会议赞助方案与学术展位合作咨询','Sponsorship and exhibition enquiries')}</span></a>
+      <a href="${href('sponsorship.html')}"><small>04 · ${t('合作','Partners')}</small><b>${t('赞助招商与展位合作','Sponsorship')} ${icon('arrowRight')}</b><span>${t('查看三档赞助方案、名额与权益','Compare packages, fees and benefits')}</span></a>
     </nav>
 
     <section id="society" class="society-section"><div class="wrap society-grid">
@@ -263,8 +302,8 @@ function home(v) {
     </div></section>
 
     <section class="partner-band" aria-labelledby="partner-title"><div class="wrap">
-      <div><h2 id="partner-title">${t('会议赞助与展位合作','Sponsorship and exhibition')}</h2><p>${t('欢迎相关企业及机构与大会秘书处洽谈澳门 2027 的会议赞助和展位合作。','Companies and institutions are welcome to discuss sponsoring or exhibiting at Macao 2027 with the meeting secretariat.')}</p></div>
-      <a class="btn btn-gold" href="${href('sponsorship.html')}">${t('了解赞助招商','Sponsorship and exhibition')}</a>
+      <div><h2 id="partner-title">${t('会议赞助与展位合作','Sponsorship and exhibition')}</h2><p>${t('澳门 2027 提供三档赞助方案，均含两天标准展位。','All three Macao 2027 packages include a standard booth for both days.')}<br>${sponsorSummary(v)}</p></div>
+      <a class="btn btn-gold" href="${href('sponsorship.html')}">${t('查看赞助方案','View sponsorship packages')}</a>
     </div></section>
   </main>`;
 }
@@ -480,9 +519,10 @@ function meeting(v) {
           </div>
           <p class="copy-feedback" role="status"></p>
         </section>
-        <section id="sponsors" class="sponsor-teaser"><h2>${t('会议赞助与展位合作','Sponsorship and exhibition')}</h2><p>${t('欢迎相关企业及机构联系组委会，洽谈会议赞助和展位合作。赞助方案与展位安排由大会秘书处单独洽谈。','Companies and institutions interested in sponsorship or exhibition opportunities are welcome to contact the Organizing Committee. Sponsorship and exhibition arrangements are discussed individually with the meeting secretariat.')}</p>
-          <div class="enquiry-actions"><a class="btn btn-ink" href="sponsorship.html#enquiries">${icon('chat')}${t('赞助与展位咨询','Sponsorship and exhibition enquiries')}</a></div>
-          ${cite('sponsorship.html',t('查看赞助招商页','Visit the sponsorship page'))}</section>
+        <section id="sponsors" class="sponsor-teaser"><h2>${t('会议赞助与展位合作','Sponsorship and exhibition')}</h2><p>${t('三档赞助方案均含两天标准展位。','All three packages include a standard booth for both days.')}<br>${sponsorSummary(v)}</p>
+          <p>${t('招商联系人','Sponsorship contact')} · ${sponsorName(v)} · ${t('微信／手机','WeChat / phone')} <a href="tel:+86${sponsorPhone}">${sponsorPhone}</a> · <a href="mailto:${secretariat}">${secretariat}</a></p>
+          <div class="enquiry-actions"><a class="btn btn-ink" href="sponsorship.html#opportunities">${t('查看名额与权益','Compare packages and benefits')}</a>
+            <a class="btn btn-outline" href="sponsorship.html#enquiries">${icon('chat')}${t('赞助与展位咨询','Sponsorship enquiries')}</a></div></section>
         <section id="share" class="share-section"><h2>${t('会议宣传图','Share the meeting')}</h2>
           <p>${t('下载图片即可转发。中文宣传图的二维码指向中文会议页，英文宣传图指向英文会议页。','Download a graphic to share with colleagues. The QR code on each graphic opens this page in the corresponding language.')}</p>
           <div class="share-grid">${ordered.map(([lang,zh,en,qz,qe])=>{
@@ -500,8 +540,9 @@ function meeting(v) {
 function sponsorContactDetails(v) {
   const { t } = v;
   return `<dl class="sponsor-contact-details">
+    <dt>${t('联系人','Contact')}</dt><dd><strong>${sponsorName(v)}</strong></dd>
+    <dt>${t('微信／手机','WeChat / phone')}</dt><dd><a href="tel:+86${sponsorPhone}">${sponsorPhone}</a>${copyChip(v,sponsorPhone,t('复制号码','Copy number'))}</dd>
     <dt>${t('邮箱','Email')}</dt><dd><span>${secretariat}</span>${copyChip(v,secretariat,t('复制邮箱','Copy email'))}</dd>
-    <dt>${t('微信','WeChat')}</dt><dd><span>${wechat}</span>${copyChip(v,wechat,t('复制微信号','Copy WeChat ID'))}</dd>
   </dl>
   <p class="copy-feedback" role="status"></p>`;
 }
@@ -509,18 +550,12 @@ function sponsorContactDetails(v) {
 function sponsorship(v) {
   const { t, c, root } = v;
   const previous = records.find(r=>r.id==='singapore-2026');
-  const options = [
-    { title: t('会议赞助','Meeting sponsorship'),
-      detail: t('有意支持本届学术会议的企业和机构，可向大会秘书处介绍合作设想和希望支持的活动，并了解可选的赞助安排。','Tell the secretariat which activities your organization would like to support and what kind of support you have in mind. The secretariat will share the available arrangements.'),
-      action: t('咨询会议赞助','Enquire about sponsorship') },
-    { title: t('展位合作','Exhibiting at the meeting'),
-      detail: t('希望参展的单位可简要介绍拟展示的产品、技术或服务，并向大会秘书处咨询展位规格、费用和布展时间。','Describe the products, technologies or services you would like to exhibit, and ask the secretariat about stand dimensions, costs and set-up times.'),
-      action: t('咨询展位合作','Enquire about exhibiting') }
-  ];
-  const steps = [
-    [t('联系秘书处','Contact the secretariat'), t('通过邮件或微信说明咨询会议赞助还是展位合作，并附上单位、联系人和合作设想。','Tell the secretariat by email or WeChat whether you are interested in sponsorship or exhibiting. Include your organization, contact details and what you have in mind.')],
-    [t('秘书处回复','Hear from the secretariat'), t('大会秘书处根据会场确认情况，介绍可选的合作方式、展位安排和时间节点。','The secretariat replies with the available options, exhibition arrangements and timelines as the venue is confirmed.')],
-    [t('确认合作','Confirm the arrangements'), t('与大会秘书处确认合作内容、权益、费用及后续办理方式。','Confirm the scope, benefits, costs and next steps with the meeting secretariat.')]
+  const options = sponsorshipPackages(v);
+  const reasons = [
+    [t('精准对接','Meet specialists'), t('与血管生物学领域的专家、研究人员及临床医生直接交流。','Connect directly with experts, researchers and clinicians in vascular biology.')],
+    [t('提升影响力','Build visibility'), t('向学术界和产业界展示企业品牌、技术与产品。','Showcase your brand, technologies and products to academic and industry audiences.')],
+    [t('驱动创新','Explore collaboration'), t('与科学家探讨研究趋势和临床转化需求，推动研发合作。','Discuss research trends and translational needs with scientists and explore joint R&D projects.')],
+    [t('招贤纳士','Recruit talent'), t('向高校优秀人才介绍企业和招聘机会。','Introduce your organization and career opportunities to students and researchers from leading universities.')]
   ];
   const audienceMetrics = [
     ['8+', t('亚太成员国家与地区', 'Asia-Pacific member regions')],
@@ -531,22 +566,23 @@ function sponsorship(v) {
     <section class="paper-intro sponsor-intro"><div class="wrap">${breadcrumb(v,c.sponsorship,{href:'macao-2027.html',name:c.next})}
       <div class="sponsor-hero"><div>${label(t('澳门 2027 · 第十二届 ASVB 学术会议','Macao 2027 · 12th ASVB Scientific Meeting'))}
         <h1>${t('赞助招商','Sponsorship and exhibition')}</h1>
-        <p class="lead">${t('第十二届亚洲血管生物学学会会议将汇集从事血管基础与临床研究的学者。欢迎有意赞助会议或参展的企业和机构与大会秘书处洽谈。','The 12th Scientific Meeting of the Asian Society for Vascular Biology will bring together vascular biologists and clinical researchers. Companies and institutions interested in sponsoring or exhibiting are welcome to contact the meeting secretariat.')}</p>
+        <p class="lead">${t('第十二届亚洲血管生物学学会会议将汇聚亚太地区血管生物学与血管医学领域的专家学者。诚邀贵公司赞助本届会议，向科研人员及临床医生展示品牌、技术与产品。','The 12th ASVB Scientific Meeting will bring together experts in vascular biology and vascular medicine from across the Asia-Pacific region. We invite you to sponsor the meeting and showcase your brand, technologies and products to researchers and clinicians.')}</p>
         <ul class="sponsor-facts"><li>${icon('calendar')}${t('拟定会期 · 2027 年 8 月 23–24 日','Proposed dates · 23–24 August 2027')}</li><li>${icon('pin')}${t('拟定会场 · 中国澳门 · 澳门科技大学','Proposed venue · Macau University of Science and Technology, Macao')}</li><li>${icon('lectern')}${t('大会报告 · 青年学者论坛 · 壁报交流','Lectures · Young Scholar Forum · Posters')}</li></ul>
-        <div class="enquiry-actions"><a class="btn btn-ink" href="#enquiries">${icon('chat')}${t('联系大会秘书处','Contact the meeting secretariat')}</a></div></div>
+        <div class="enquiry-actions"><a class="btn btn-ink" href="#opportunities">${t('查看赞助方案','View packages')}</a><a class="btn btn-outline" href="#enquiries">${icon('chat')}${t('赞助咨询','Contact us')}</a></div></div>
         <figure class="sponsor-photo"><img width="1640" height="716" src="${root}assets/${previous.image}" alt="${v.value(previous.alt)}"><figcaption><a href="${route(previous.id)}">${t('第十一届 ASVB 学术会议合影 · 新加坡，2026','Delegates at the 11th ASVB Scientific Meeting · Singapore, 2026')}</a></figcaption></figure>
       </div></div></section>
     <div class="wrap sponsor-layout"><div class="sponsor-main">
-      <section class="sponsor-options" aria-labelledby="opportunities"><h2 id="opportunities">${t('合作方式','Ways to participate')}</h2>
-        ${options.map(o=>`<article><h3>${o.title}</h3><div><p>${o.detail}</p>
+      <section class="sponsor-options" aria-labelledby="opportunities"><h2 id="opportunities">${t('赞助方案','Sponsorship packages')}</h2>
+        ${options.map(o=>`<article><div><h3>${o.title}</h3><p class="sponsor-price"><strong>${o.amount}</strong><span>${o.places}</span></p></div>
+        <div><ul class="sponsor-benefits">${o.benefits.map(item=>`<li>${item}</li>`).join('')}</ul>
           <details class="sponsor-enquiry">
-            <summary class="btn btn-outline btn-small">${icon('chat')}${o.action}</summary>
+            <summary class="btn btn-outline btn-small">${icon('chat')}${t('咨询'+o.title,'Enquire about this package')}</summary>
             <div>${sponsorContactDetails(v)}</div>
           </details>
         </div></article>`).join('')}
-        <p class="notice">${t('本届赞助档位、展位规格、费用及对应权益将在会场与预算确认后由大会秘书处提供。现阶段请通过秘书处单独洽谈。','Sponsorship levels, stand dimensions, costs and benefits for this meeting will be provided by the secretariat once the venue and budget are confirmed. For now, please contact the secretariat directly.')}</p></section>
-      <section class="sponsor-steps" aria-labelledby="process"><h2 id="process">${t('洽谈流程','How it works')}</h2>
-        <ol>${steps.map(([h,p],i)=>`<li><b>${i+1}</b><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></section>
+        <p class="notice">${t('以上名额及权益由组委会根据实际情况最终确认。组委会保留对赞助类别的最终解释权。','The Organizing Committee will confirm the number of sponsors and benefits for each tier and reserves the right to interpret the sponsorship categories.')}</p></section>
+      <section class="sponsor-reasons" aria-labelledby="why-sponsor"><h2 id="why-sponsor">${t('为什么赞助我们？','Why sponsor us?')}</h2>
+        <dl>${reasons.map(([title,description])=>`<div><dt>${title}</dt><dd>${description}</dd></div>`).join('')}</dl></section>
       <section class="sponsor-audience" aria-labelledby="audience"><h2 id="audience">${t('参会人群','Who attends')}</h2>
         <dl class="audience-metrics">${audienceMetrics.map(([n,term])=>`<div><dt>${term}</dt><dd>${n}</dd></div>`).join('')}</dl>
         <div class="audience-grid"><div><p>${t('会议面向从事血管生物学与血管医学研究的基础科学家、临床研究者、青年研究人员和研究生，学会会员来自中国大陆、香港、澳门、台湾，以及日本、韩国、新加坡和马来西亚。','The meeting is for basic scientists, clinical researchers, early-career investigators and postgraduate students in vascular biology and medicine. Members of the Society come from mainland China, Hong Kong, Macao and Taiwan, as well as Japan, South Korea, Singapore and Malaysia.')}</p>
@@ -554,9 +590,8 @@ function sponsorship(v) {
           <figure><img loading="lazy" width="1280" height="873" src="${root}assets/singapore-meeting-desk.webp" alt="${t('第十一届会议 MD11 报告厅外的会议指引与资料台','Meeting signage and information desk outside the MD11 Auditorium at the 11th meeting')}"><figcaption>${t('第十一届会议会场外资料台 · 新加坡，2026','Information desk at the 11th meeting · Singapore, 2026')}</figcaption></figure></div></section>
     </div>
       <aside id="enquiries" class="sponsor-contact" tabindex="-1" aria-labelledby="enquiries-title"><h2 id="enquiries-title">${t('赞助与展位咨询','Sponsorship and exhibition enquiries')}</h2>
-        <p class="sponsor-person"><strong>${t('鲁昊骋','Haocheng Lu')}</strong><span>${t('大会秘书长／会务联系人','Conference Secretary-General / Conference Contact')}</span></p>
         ${sponsorContactDetails(v)}
-        <p class="note">${t('可以复制地址到常用邮箱（含网页版）发信，或在微信里搜索上方微信号。','Paste the address into your usual email service, including webmail, or search for the ID in WeChat.')}</p>
+        <p class="note">${t('请通过邮件、微信或电话联系丁莲，告知贵单位名称、意向方案和联系方式。','Please contact Ms. Ding by email, WeChat or phone with your organization, preferred package and contact details.')}</p>
         <details class="disclosure">
           <summary>${t('用邮件应用写信','Compose in a mail app')}</summary>
           <div class="contact-actions">${cite(enquiry(v,'sponsor'),t('会议赞助邮件','Sponsorship email'))}${cite(enquiry(v,'booth'),t('展位合作邮件','Exhibition email'))}</div>
@@ -646,7 +681,7 @@ function pageMetadata(v, title) {
   const description = record ? `${value(record.edition)} · ${value(record.city)} ${record.year} · ${value(record.theme)}` : {
     index: t('亚洲血管生物学学会、澳门 2027 学术会议通知，以及深圳和新加坡会议回顾。','The Asian Society for Vascular Biology, the Macao 2027 meeting announcement, and reports from Shenzhen and Singapore.'),
     'macao-2027': t('第十二届 ASVB 学术会议拟于 2027 年 8 月 23–24 日在澳门科技大学举行。查看第一轮通知、拟定日程、参会回执及摘要模板。','The 12th ASVB meeting is planned for 23–24 August 2027 at Macau University of Science and Technology. Find the first announcement, programme, attendance form and abstract template.'),
-    sponsorship: t('联系 ASVB 大会秘书处，洽谈澳门 2027 第十二届学术会议的会议赞助和展位合作。','Contact the ASVB meeting secretariat about sponsorship and exhibiting at the 12th Scientific Meeting in Macao in 2027.'),
+    sponsorship: t('澳门 2027 第十二届 ASVB 学术会议独家赞助、大会赞助与展位赞助的金额、名额、权益和联系方式。','Compare fees, availability and benefits for Exclusive, Meeting and Booth Sponsorship at ASVB Macao 2027 and contact the organizers.'),
     society: t('亚洲血管生物学学会的宗旨、会员体系、创会与会议历史、历届主席与秘书长，以及本届和往届理事会名单。','The mission, membership, history, leadership and council rosters of the Asian Society for Vascular Biology.'),
     sources: t('ASVB 学术会议的文献出处、原始通知、摄影与图版署名。','Original announcements, sources for ASVB meeting themes, and photography and illustration credits.')
   }[page];
@@ -671,7 +706,7 @@ function writePage(v, filepath) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeAttribute(title)}</title>${pageMetadata(v,title)}<meta name="theme-color" content="#102a42">
 <link rel="icon" type="image/png" href="${v.root}assets/society-logo.png">
-<link rel="stylesheet" href="${v.root}site.css"><script src="${v.root}site.js" defer></script>
+<link rel="stylesheet" href="${v.root}site.css${v.page === 'sponsorship' ? '?v=sponsorship-20261221' : ''}"><script src="${v.root}site.js" defer></script>
 </head><body class="page-${v.page}">${header(v)}${render(v)}${footer(v)}</body></html>`;
   const clean = html.split('\n').map(line => line.trimEnd()).join('\n');
   writeFileSync(filepath, clean+'\n');
