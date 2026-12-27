@@ -140,6 +140,7 @@ export const deputySecretariesGeneral = [
   [['2025–2027','2025–2027'], leaders.lu, ['2026 年新加坡会员大会记录列为本届副秘书长。','Listed as Deputy Secretary-General in the 2026 Singapore General Assembly records.']]
 ];
 
+const jackWong = ['黄永德', 'Jack W.T. Wong'];
 const yulongHe = ['何玉龙', 'Yulong He'];
 
 export const council = {
@@ -152,8 +153,8 @@ export const council = {
     'Roger S.Y. Foo', 'Yibin Wang', 'Pilhan Kim', 'Christine Cheung', 'Dongjun Lee'
   ],
   coOpted: [
-    'Kimio Satoh', 'Min Xia', 'Jack W.T. Wong', 'Yi Shi', 'Chia-Ching Wu', 'Wai San Cheang',
-    'Li Wang', 'Lei Xiao', 'Liping Xie', 'Tingting Zhang', 'Xiaoyu Tian', 'Suowen Xu', 'Yahan Liu', 'Shanshan Luo'
+    'Kimio Satoh', 'Min Xia', jackWong, 'Yi Shi', 'Chia-Ching Wu', 'Wai San Cheang',
+    'Li Wang', 'Lei Xiao', 'Liping Xie', 'Tingting Zhang', ['田小雨', 'Xiaoyu Tian'], ['徐索文', 'Suowen Xu'], 'Yahan Liu', ['罗姗姗', 'Shanshan Luo']
   ],
   archives: [
     {
@@ -162,7 +163,7 @@ export const council = {
         leaders.bian[1], 'Mohammad Rais Mustafa', leaders.chiu[1], 'Takeshi Adachi', 'Zuyi Yuan',
         'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', yulongHe, 'Maik Gollasch', leaders.susan,
         'Injune Kim', 'Dharmani Devi Murugan', 'You Mie Lee', 'Alex F. Chen'],
-      coOpted: ['Kimio Satoh', 'Min Xia', 'Jack W.T. Wong', 'Yi Shi', 'Chia-Ching Wu',
+      coOpted: ['Kimio Satoh', 'Min Xia', jackWong, 'Yi Shi', 'Chia-Ching Wu',
         'Wai San Cheang', leaders.lu[1], 'Li Wang', 'Lei Xiao', 'Liping Xie', 'Tingting Zhang']
     },
     {
@@ -171,7 +172,7 @@ export const council = {
       members: [leaders.vanhoutte[1], 'Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george, leaders.huang[1],
         leaders.wang[1], leaders.bian[1], 'Mohammad Rais Mustafa', leaders.chiu[1], 'Takeshi Adachi', 'Zuyi Yuan',
         'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', yulongHe],
-      coOpted: ['Kimio Satoh', 'Min Xia', 'Jack W.T. Wong', 'Dharmani Devi Murugan', 'Yi Shi', 'Chia-Ching Wu']
+      coOpted: ['Kimio Satoh', 'Min Xia', jackWong, 'Dharmani Devi Murugan', 'Yi Shi', 'Chia-Ching Wu']
     }
   ]
 };
