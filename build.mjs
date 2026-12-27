@@ -407,7 +407,7 @@ function society(v) {
 
       <div class="advisory-block">
         <h3>${t('顾问委员会','Advisory Committee')} <span class="count-pill">${council.advisory.length}</span></h3>
-        <ul class="advisory-list" lang="en">${council.advisory.map(name=>`<li>${name}</li>`).join('')}</ul>
+        <ul class="advisory-list" lang="en">${council.advisory.map(name=>`<li>${councilName(name)}</li>`).join('')}</ul>
       </div>
 
       <div class="leadership-grid council-lists">

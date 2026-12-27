@@ -142,37 +142,48 @@ export const deputySecretariesGeneral = [
 
 const jackWong = ['黄永德', 'Jack W.T. Wong'];
 const yulongHe = ['何玉龙', 'Yulong He'];
+const erdanDong = ['董尔丹', 'Erdan Dong'];
+const zuyiYuan = ['袁祖贻', 'Zuyi Yuan'];
+const alexChen = ['陈丰原', 'Alex F. Chen'];
+const minXia = ['夏敏', 'Min Xia'];
+const yiShi = ['史懿', 'Yi Shi'];
+const waiSanCheang = ['郑慧珊', 'Wai San Cheang'];
+const liWang = ['王力', 'Li Wang'];
+const leiXiao = ['校蕾', 'Lei Xiao'];
+const lipingXie = ['谢利平', 'Liping Xie'];
+const tingtingZhang = ['张亭亭', 'Tingting Zhang'];
+const yahanLiu = ['刘雅涵', 'Yahan Liu'];
 
 export const council = {
   advisory: [
-    'Erdan Dong', 'Zuyi Yuan', 'You Mie Lee', 'Hiroaki Shimokawa'
+    erdanDong, zuyiYuan, 'You Mie Lee', 'Hiroaki Shimokawa'
   ],
   members: [
-    'Kenneth Kun-Yu Wu', leaders.wang[1], leaders.chiu[1], 'Masato Tsutsui', 'Ji-Ho Park',
-    yulongHe, 'Maik Gollasch', 'Injune Kim', 'Dharmani Devi Murugan', 'Alex F. Chen',
+    'Kenneth Kun-Yu Wu', leaders.wang, leaders.chiu, 'Masato Tsutsui', 'Ji-Ho Park',
+    yulongHe, 'Maik Gollasch', 'Injune Kim', 'Dharmani Devi Murugan', alexChen,
     'Roger S.Y. Foo', 'Yibin Wang', 'Pilhan Kim', 'Christine Cheung', 'Dongjun Lee'
   ],
   coOpted: [
-    'Kimio Satoh', 'Min Xia', jackWong, 'Yi Shi', 'Chia-Ching Wu', 'Wai San Cheang',
-    'Li Wang', 'Lei Xiao', 'Liping Xie', 'Tingting Zhang', ['田小雨', 'Xiaoyu Tian'], ['徐索文', 'Suowen Xu'], 'Yahan Liu', ['罗姗姗', 'Shanshan Luo']
+    'Kimio Satoh', minXia, jackWong, yiShi, 'Chia-Ching Wu', waiSanCheang,
+    liWang, leiXiao, lipingXie, tingtingZhang, ['田小雨', 'Xiaoyu Tian'], ['徐索文', 'Suowen Xu'], yahanLiu, ['罗姗姗', 'Shanshan Luo']
   ],
   archives: [
     {
       title: ['2025 年深圳会员大会名单','2025 General Assembly, Shenzhen'],
-      members: ['Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george, leaders.huang[1], leaders.wang[1],
-        leaders.bian[1], 'Mohammad Rais Mustafa', leaders.chiu[1], 'Takeshi Adachi', 'Zuyi Yuan',
-        'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', yulongHe, 'Maik Gollasch', leaders.susan,
-        'Injune Kim', 'Dharmani Devi Murugan', 'You Mie Lee', 'Alex F. Chen'],
-      coOpted: ['Kimio Satoh', 'Min Xia', jackWong, 'Yi Shi', 'Chia-Ching Wu',
-        'Wai San Cheang', leaders.lu[1], 'Li Wang', 'Lei Xiao', 'Liping Xie', 'Tingting Zhang']
+      members: ['Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george, leaders.huang, leaders.wang,
+        leaders.bian, 'Mohammad Rais Mustafa', leaders.chiu, 'Takeshi Adachi', zuyiYuan,
+        'Masato Tsutsui', erdanDong, 'Ji-Ho Park', yulongHe, 'Maik Gollasch', leaders.susan,
+        'Injune Kim', 'Dharmani Devi Murugan', 'You Mie Lee', alexChen],
+      coOpted: ['Kimio Satoh', minXia, jackWong, yiShi, 'Chia-Ching Wu',
+        waiSanCheang, leaders.lu, liWang, leiXiao, lipingXie, tingtingZhang]
     },
     {
       title: ['2018 年上海会员大会 · 理事会提名','2018 General Assembly, Shanghai · Council nominations'],
       nominationNote: ['2018 年 11 月 3 日的大会资料列出 2018–2020 届理事会的续任、新任及增选提名。换届议程列明汪南平任主席、Paul M. Vanhoutte 任荣誉主席、裘正健任秘书长、梁栢行任司库。','Materials for the 3 November 2018 General Assembly list nominations for returning, new and co-opted members of the 2018–2020 Council. The leadership item names Nanping Wang as President, Paul M. Vanhoutte as Honorary President, Jeng-Jiann Chiu as Secretary-General and George P.H. Leung as Treasurer.'],
-      members: [leaders.vanhoutte[1], 'Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george, leaders.huang[1],
-        leaders.wang[1], leaders.bian[1], 'Mohammad Rais Mustafa', leaders.chiu[1], 'Takeshi Adachi', 'Zuyi Yuan',
-        'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', yulongHe],
-      coOpted: ['Kimio Satoh', 'Min Xia', jackWong, 'Dharmani Devi Murugan', 'Yi Shi', 'Chia-Ching Wu']
+      members: [leaders.vanhoutte[1], 'Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george, leaders.huang,
+        leaders.wang, leaders.bian, 'Mohammad Rais Mustafa', leaders.chiu, 'Takeshi Adachi', zuyiYuan,
+        'Masato Tsutsui', erdanDong, 'Ji-Ho Park', yulongHe],
+      coOpted: ['Kimio Satoh', minXia, jackWong, 'Dharmani Devi Murugan', yiShi, 'Chia-Ching Wu']
     }
   ]
 };
