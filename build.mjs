@@ -326,7 +326,12 @@ function society(v) {
     <span class="office-years">${value(period)}</span>
     <strong>${source?`<a href="${escapeAttribute(sources[source])}">${value(name)} <span class="ext-mark" aria-hidden="true">${icon('external')}</span></a>`:value(name)}</strong><p>${value(note)}</p>
   </li>`).join('')}</ol>`;
-  const names = (list) => `<ul class="council-names" lang="en">${list.map(name=>`<li>${name}</li>`).join('')}</ul>`;
+  const councilName = name => {
+    if (!Array.isArray(name)) return name;
+    const [zh, en] = name;
+    return v.english ? en : `<span lang="zh-CN" class="nowrap">${zh}</span> ${en}`;
+  };
+  const names = (list) => `<ul class="council-names" lang="en">${list.map(name=>`<li>${councilName(name)}</li>`).join('')}</ul>`;
 
   return `<main id="main">
     <section class="paper-intro"><div class="wrap">${breadcrumb(v,v.c.society)}

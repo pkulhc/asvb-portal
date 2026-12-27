@@ -140,13 +140,15 @@ export const deputySecretariesGeneral = [
   [['2025–2027','2025–2027'], leaders.lu, ['2026 年新加坡会员大会记录列为本届副秘书长。','Listed as Deputy Secretary-General in the 2026 Singapore General Assembly records.']]
 ];
 
+const yulongHe = ['何玉龙', 'Yulong He'];
+
 export const council = {
   advisory: [
     'Erdan Dong', 'Zuyi Yuan', 'You Mie Lee', 'Hiroaki Shimokawa'
   ],
   members: [
     'Kenneth Kun-Yu Wu', leaders.wang[1], leaders.chiu[1], 'Masato Tsutsui', 'Ji-Ho Park',
-    'Yulong He', 'Maik Gollasch', 'Injune Kim', 'Dharmani Devi Murugan', 'Alex F. Chen',
+    yulongHe, 'Maik Gollasch', 'Injune Kim', 'Dharmani Devi Murugan', 'Alex F. Chen',
     'Roger S.Y. Foo', 'Yibin Wang', 'Pilhan Kim', 'Christine Cheung', 'Dongjun Lee'
   ],
   coOpted: [
@@ -156,9 +158,9 @@ export const council = {
   archives: [
     {
       title: ['2025 年深圳会员大会名单','2025 General Assembly, Shenzhen'],
-      members: ['Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george[1], leaders.huang[1], leaders.wang[1],
+      members: ['Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george, leaders.huang[1], leaders.wang[1],
         leaders.bian[1], 'Mohammad Rais Mustafa', leaders.chiu[1], 'Takeshi Adachi', 'Zuyi Yuan',
-        'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', 'Yulong He', 'Maik Gollasch', leaders.susan[1],
+        'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', yulongHe, 'Maik Gollasch', leaders.susan,
         'Injune Kim', 'Dharmani Devi Murugan', 'You Mie Lee', 'Alex F. Chen'],
       coOpted: ['Kimio Satoh', 'Min Xia', 'Jack W.T. Wong', 'Yi Shi', 'Chia-Ching Wu',
         'Wai San Cheang', leaders.lu[1], 'Li Wang', 'Lei Xiao', 'Liping Xie', 'Tingting Zhang']
@@ -166,9 +168,9 @@ export const council = {
     {
       title: ['2018 年上海会员大会 · 理事会提名','2018 General Assembly, Shanghai · Council nominations'],
       nominationNote: ['2018 年 11 月 3 日的大会资料列出 2018–2020 届理事会的续任、新任及增选提名。换届议程列明汪南平任主席、Paul M. Vanhoutte 任荣誉主席、裘正健任秘书长、梁栢行任司库。','Materials for the 3 November 2018 General Assembly list nominations for returning, new and co-opted members of the 2018–2020 Council. The leadership item names Nanping Wang as President, Paul M. Vanhoutte as Honorary President, Jeng-Jiann Chiu as Secretary-General and George P.H. Leung as Treasurer.'],
-      members: [leaders.vanhoutte[1], 'Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george[1], leaders.huang[1],
+      members: [leaders.vanhoutte[1], 'Hiroaki Shimokawa', 'Kenneth Kun-Yu Wu', leaders.george, leaders.huang[1],
         leaders.wang[1], leaders.bian[1], 'Mohammad Rais Mustafa', leaders.chiu[1], 'Takeshi Adachi', 'Zuyi Yuan',
-        'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', 'Yulong He'],
+        'Masato Tsutsui', 'Erdan Dong', 'Ji-Ho Park', yulongHe],
       coOpted: ['Kimio Satoh', 'Min Xia', 'Jack W.T. Wong', 'Dharmani Devi Murugan', 'Yi Shi', 'Chia-Ching Wu']
     }
   ]
