@@ -103,7 +103,7 @@ function footer(v) {
         <a href="${href('macao-2027.html')}">${c.next}</a>
         <a href="${v.archive}">${c.archive}</a>
         <a href="${href('sponsorship.html')}">${c.sponsorship}</a>
-        <a href="${root}downloads/ASVB2027-first-announcement.docx" download>${t('第一轮通知','First announcement')}</a>
+        <a href="${root}downloads/${announcementFile}" download>${t('第一轮通知','First announcement')}</a>
         <a href="${root}downloads/ASVB-membership-application.docx" download>${t('会员登记表','Membership form')}</a>
       </nav>
       <div class="footer-contact">
@@ -148,8 +148,10 @@ function archiveCard(v, r) {
   </a>`;
 }
 
+const announcementFile = 'ASVB2027-first-announcement.pdf';
+const attendanceForm = 'https://v.wjx.cn/vm/wUt0tPS.aspx';
 const meetingFiles = (v) => [
-  ['ASVB2027-first-announcement.docx', v.t('第一轮通知','First announcement'), v.t('中英文 · DOCX','Bilingual · DOCX')],
+  [announcementFile, v.t('第一轮通知','First announcement'), v.t('中英文 · PDF','Bilingual · PDF')],
   ['ASVB2027-attendance.docx', v.t('参会意向回执','Attendance intention form'), 'DOCX'],
   ['ASVB2027-abstract.docx', v.t('摘要模板','Abstract template'), 'DOCX'],
   ['ASVB2027-Macao.ics', v.t('加入日历','Add to calendar'), 'ICS']
@@ -238,7 +240,7 @@ function home(v) {
           <p class="hero-meeting">${t('第十二届亚洲血管生物学学会会议','The 12th Scientific Meeting of the Asian Society for Vascular Biology')}</p>
           <p class="hero-theme">${value(titleTheme)}</p>
           <dl class="hero-facts">${meetingFacts(v).slice(0,2).map(([sym,term,def])=>`<div>${icon(sym)}<dt>${term}</dt><dd>${def}</dd></div>`).join('')}</dl>
-          <div class="hero-actions"><a class="btn btn-gold" href="${href('macao-2027.html#announcement')}">${t('查看会议通知','Read the announcement')}</a><a class="btn btn-glass" href="${root}downloads/ASVB2027-first-announcement.docx" download>${icon('download')}${t('下载第一轮通知','Download announcement')}</a></div>
+          <div class="hero-actions"><a class="btn btn-gold" href="${href('macao-2027.html#announcement')}">${t('查看会议通知','Read the announcement')}</a><a class="btn btn-glass" href="${root}downloads/${announcementFile}" download>${icon('download')}${t('下载第一轮通知','Download announcement')}</a></div>
         </div>
       </div>
     </section>
@@ -443,8 +445,8 @@ function download(v, file, name, format='DOCX') {
 function meeting(v) {
   const { t, c, root, value } = v;
   const timetable=[
-    ['22',t('周日','Sunday'),t('会前活动','Pre-meeting activities'),[[t('下午','Afternoon'),'Council Meeting'],[t('晚上','Evening'),t('嘉宾晚宴（拟；地点待确认）','Invited-guest dinner (planned; venue to be confirmed)')]]],
-    ['23',t('周一','Monday'),t('学术会议 · 全天','Scientific sessions · full day'),[[t('全天','Full day'),t('大会报告、青年学者论坛及壁报交流','Scientific sessions, Young Scholar Forum and poster presentations')],[t('晚上','Evening'),t('全体参会人员晚宴（拟；地点及参加规则待确认）','Conference dinner for all participants (planned; venue and attendance arrangements to be confirmed)')]]],
+    ['22',t('周日','Sunday'),t('会前活动','Pre-meeting activities'),[[t('下午','Afternoon'),t('学会理事会（受邀人员）','ASVB Council Meeting (by invitation)')],[t('晚上','Evening'),t('嘉宾晚宴（受邀人员）','Invited-guest dinner (by invitation)')]]],
+    ['23',t('周一','Monday'),t('学术会议 · 全天','Scientific sessions · full day'),[[t('全天','Full day'),t('大会报告、青年学者论坛及壁报交流','Scientific sessions, Young Scholar Forum and poster presentations')],[t('晚上','Evening'),t('大会晚宴（全体参会者）','Conference dinner for all participants')]]],
     ['24',t('周二','Tuesday'),t('学术会议 · 上午','Scientific sessions · morning'),[[t('上午','Morning'),t('学术报告及闭幕','Scientific sessions and closing')]]]
   ];
   const keyDates=[
@@ -465,14 +467,14 @@ function meeting(v) {
       ${cityCredit(v)}</div></section>
     <nav class="section-nav" aria-label="${t('会议页面目录','On this page')}"><div class="wrap">${nav.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}</div></nav>
     <section id="materials" class="materials-band" aria-labelledby="materials-title"><div class="wrap">
-      <div class="materials-head"><h2 id="materials-title">${t('参会资料下载','Meeting documents')}</h2><p>${t('第一轮通知为中英文合订版，附参会意向回执与摘要模板。','The bilingual first announcement includes the attendance intention form and abstract template.')}</p></div>
+      <div class="materials-head"><h2 id="materials-title">${t('参会资料下载','Meeting documents')}</h2><p>${t('中英文第一轮通知由三位大会主席签署，附参会意向回执与摘要模板。','The bilingual announcement, signed by all three conference chairs, includes the attendance form and abstract template.')}</p></div>
       <div class="materials-grid">${meetingFiles(v).map(([file,name,format])=>`<a href="${root}downloads/${file}" download>${icon(file.endsWith('.ics')?'calendar':'download')}<b>${name}</b><small>${format}</small></a>`).join('')}
         ${ordered.map(([lang,zh,en])=>`<a href="${root}assets/macao-2027-${lang}.jpg" download>${icon('image')}<b>${t(zh,en)}</b><small>JPG · 1200×630</small></a>`).join('')}</div>
     </div></section>
     <div class="wrap meeting-layout"><aside class="facts-panel" aria-labelledby="glance-title">${label(t('第一轮通知','First announcement'))}<h2 id="glance-title">${t('会议概览','At a glance')}</h2>
       <dl>
         <dt>${t('学术会期','Scientific sessions')}</dt><dd>${t('2027 年 8 月 23 日全天、24 日上午','23 August 2027, full day; 24 August, morning')}</dd>
-        <dt>${t('会前安排','Pre-meeting activities')}</dt><dd>${t('8 月 22 日下午 Council Meeting，晚间嘉宾晚宴（拟）','Council Meeting on the afternoon of 22 August; invited-guest dinner planned')}</dd>
+        <dt>${t('会前安排','Pre-meeting activities')}</dt><dd>${t('8 月 22 日下午召开学会理事会，当晚设嘉宾晚宴，均限受邀人员参加。','22 August: ASVB Council Meeting in the afternoon and a guest dinner in the evening, both by invitation.')}</dd>
         <dt>${t('拟定会场','Proposed venue')}</dt><dd>${t('中国澳门 · 澳门科技大学（具体会场待确认）','Macau University of Science and Technology, Macao, China (rooms to be confirmed)')}</dd>
         <dt>${t('交流形式','Presentation formats')}</dt><dd>${t('大会报告、青年学者论坛、壁报交流','Scientific lectures, Young Scholar Forum and posters')}</dd>
         <dt>${t('早鸟截止（暂定）','Early bird (tentative)')}</dt><dd>${t('2027 年 5 月 1 日','1 May 2027')}</dd>
@@ -480,9 +482,9 @@ function meeting(v) {
       <div class="facts-contact"><span>${t('大会秘书处','Meeting secretariat')}</span><a href="mailto:${secretariat}?subject=${encodeURIComponent(t('澳门 ASVB 2027 · 参会咨询','ASVB Macao 2027 | Enquiry'))}">${icon('mail')}${secretariat}</a></div>
       <a class="facts-link" href="sponsorship.html">${t('会议赞助与展位合作 →','Sponsorship and exhibition →')}</a></aside>
       <div class="meeting-article"><section id="announcement"><h2>${t('第一轮会议通知','First announcement')}</h2>
-        <p>${t('第十二届亚洲血管生物学学会会议拟于 2027 年 8 月 23–24 日在澳门科技大学举办。会议将围绕血管生物学与血管医学的研究进展，通过学术报告、青年学者论坛及壁报交流，促进基础研究、临床研究和医学转化领域的交流与合作。','The 12th Scientific Meeting of the Asian Society for Vascular Biology is planned to be held at Macau University of Science and Technology, Macao, China, on 23–24 August 2027. The meeting will bring together researchers and clinicians to discuss advances in vascular biology and vascular medicine through scientific lectures, a Young Scholar Forum and poster presentations.')}</p>
-        <p>${t('本届会议以澳门为交流纽带，进一步促进粤港澳大湾区、亚洲各成员地区及国际血管生物学团队之间的学术往来、方法共享与青年人才培养。诚邀相关领域的专家学者、青年研究人员及研究生参会。','Hosted in Macao, the meeting aims to strengthen scholarly exchange between the Guangdong–Hong Kong–Macao Greater Bay Area and the wider Asia-Pacific vascular biology community. We warmly invite researchers, clinicians, early-career investigators and postgraduate students to attend and share their work.')}</p>
-        <ol class="steps-inline"><li><b>1</b><span><a href="#materials">${t('下载第一轮通知','Download the announcement')}</a></span></li><li><b>2</b><span><a href="#participate">${t('填写并发送参会意向回执','Complete and email the attendance form')}</a></span></li><li><b>3</b><span><a href="#abstracts">${t('拟投稿者可按模板准备摘要','Preparing an abstract? See the template')}</a></span></li></ol>
+        <p>${t('第十二届亚洲血管生物学学会会议拟于 2027 年 8 月 23 日至 24 日在澳门科技大学（中国澳门）举办。会议面向血管生物学与血管医学领域的基础和临床研究者，安排大会报告、青年学者论坛及壁报交流。','The 12th Scientific Meeting of the Asian Society for Vascular Biology (ASVB) is planned for 23–24 August 2027 at Macau University of Science and Technology in Macao, China. The program includes invited lectures, a Young Scholar Forum, and poster sessions covering current work in vascular biology and vascular medicine.')}</p>
+        <p>${t('诚邀各位专家学者、青年研究人员及研究生拨冗参会，分享最新研究进展。请在线登记参会意向，或将回执发送至秘书处。计划投稿者可先按模板准备摘要。','We invite colleagues across basic and clinical research, along with early-career investigators and postgraduate students, to attend and share their recent work. Please let us know if you plan to attend by completing the online form or emailing the attendance form to the Secretariat. If you intend to submit an abstract, you may begin preparing it using the template below.')}</p>
+        <ol class="steps-inline"><li><b>1</b><span><a href="${root}downloads/${announcementFile}" download>${t('下载第一轮通知（PDF）','Download announcement (PDF)')}</a></span></li><li><b>2</b><span><a href="#participate">${t('登记参会意向','Indicate your interest')}</a></span></li><li><b>3</b><span><a href="#abstracts">${t('拟投稿者可按模板准备摘要','Preparing an abstract? See the template')}</a></span></li></ol>
         <div class="key-dates">
           <h3>${t('重要时间节点','Key dates')}</h3>
           <dl>${keyDates.map(([term,def])=>`<div><dt>${term}</dt><dd>${def}</dd></div>`).join('')}</dl>
@@ -491,7 +493,10 @@ function meeting(v) {
         <section id="programme"><h2>${t('初步日程','Preliminary programme')}</h2>
           <ol class="schedule">${timetable.map(([day,weekday,title,rows])=>`<li><div class="schedule-date"><b>${day}</b><span>${t('8 月','AUG')}</span></div><div class="schedule-copy"><small>${weekday}</small><h3>${title}</h3><dl>${rows.map(([when,what])=>`<dt>${when}</dt><dd>${what}</dd>`).join('')}</dl></div></li>`).join('')}</ol>
           <p class="note">${t('具体报告时段、分会场、晚宴安排及会场信息待确认，确认后公布。','Session times, parallel sessions, dinner arrangements and rooms are to be confirmed and will be published once confirmed.')}</p></section>
-        <section id="participate"><h2>${t('参会意向与注册','Attendance and registration')}</h2><p>${t('有意参会者请填写参会意向回执，发送至大会秘书长邮箱。第一轮回执仅收集参会意向；如需正式邀请函，请在回执中注明。正式注册入口及缴费方式后续公布。','Please complete the attendance intention form and send it to the Conference Secretary-General. This initial form records attendance intentions only; please indicate if you require an official invitation letter. Registration and payment details will follow.')}</p>
+        <section id="participate"><h2>${t('参会意向与会议注册','Attendance intention and registration')}</h2>
+          <p>${t('本轮仅收集参会意向，暂不缴费。请扫码或点击按钮在线填写，也可下载回执发送至','No payment is required at this stage. Scan the QR code or use the button to respond online, or email the completed attendance form to')} <a href="mailto:${secretariat}">${secretariat}</a>${t('。任选一种方式即可，已提交者无需重复登记。如需正式邀请函，请在表单中勾选或邮件联系秘书处。','. Please respond only once. If you need an official invitation letter, request it on the form or email the Secretariat.')}</p>
+          <div class="action-pair"><a href="${attendanceForm}" target="_blank" rel="noopener noreferrer"><img src="${root}assets/ASVB2027-attendance-qr.png" width="111" height="111" loading="lazy" alt="${t('扫码填写参会意向表','Scan to open the attendance form')}"></a>
+            <a class="btn btn-ink" href="${attendanceForm}" target="_blank" rel="noopener noreferrer">${t('在线登记参会意向','Complete the online form')}${icon('arrowRight')}</a></div>
           <div class="action-pair">${download(v,'ASVB2027-attendance.docx',t('下载参会意向回执','Download the attendance intention form'))}<a class="btn btn-ink" href="mailto:${secretariat}?subject=${encodeURIComponent(t('澳门 ASVB 2027 · 参会意向回执','ASVB Macao 2027 | Attendance intention form'))}">${icon('mail')}${t('发送回执','Email the form')}</a></div>
           <div class="fee-table"><table><caption>${t('暂定注册费（人民币）','Tentative registration fees (CNY)')}</caption><thead><tr><th scope="col">${t('参会类别','Category')}</th><th scope="col">${t('早鸟注册','Early bird')}</th><th scope="col">${t('常规注册','Regular')}</th></tr></thead><tbody><tr><th scope="row">${t('普通参会者','Regular participants')}</th><td>¥2,500</td><td>¥3,000</td></tr><tr><th scope="row">${t('学生','Students')}</th><td>¥1,500</td><td>¥2,000</td></tr></tbody></table>
             <p class="note">${t('早鸟截止日期暂定为 2027 年 5 月 1 日。注册费原则上适用于所有参会者；具体减免、早鸟截止日适用规则、餐饮及晚宴所含项目、退款办法均待确认，以正式注册通知为准。','The early-bird deadline is tentatively 1 May 2027. All participants are generally required to pay the registration fee. Fee waivers, deadline rules, meal and dinner inclusions, and refunds remain to be confirmed in the formal registration announcement.')}</p></div>
@@ -500,7 +505,7 @@ function meeting(v) {
           <ul class="topic-tags" aria-label="${t('主要征稿方向','Representative topics')}">
             ${researchAreas.map(([zh,en])=>`<li>${t(zh,en)}</li>`).join('')}
           </ul>
-          <p>${t('请按摘要模板列明题目、作者、单位、摘要正文、关键词及通讯作者信息，建议使用英文撰写，并在参会回执中注明申请的交流形式。具体录用及报告安排由组委会另行通知。','Please use the abstract template and include the title, authors, affiliations, abstract text, keywords and corresponding author details. An English abstract is recommended. Indicate your preferred presentation format on the attendance intention form. Acceptance and presentation arrangements will be communicated by the Organizing Committee.')}</p>
+          <p>${t('请按摘要模板列明题目、作者、单位、摘要正文、关键词及通讯作者信息，建议使用英文撰写。请在参会回执中注明意向交流形式，或发邮件告知秘书处。具体录用及报告安排由组委会另行通知。','Please use the abstract template and include the title, authors, affiliations, abstract text, keywords and corresponding author details. An English abstract is recommended. Indicate your preferred presentation format on the attendance form or by email to the Secretariat. Acceptance and presentation arrangements will be communicated by the Organizing Committee.')}</p>
           ${download(v,'ASVB2027-abstract.docx',t('下载摘要模板','Download the abstract template'))}
           <p class="note">${t('征稿截止日期和正式提交方式待确认，确认后公布。现阶段可联系大会秘书长咨询或提交参会意向。','The abstract deadline and formal submission instructions remain to be confirmed. Please contact the Conference Secretary-General for enquiries or to express your interest in attending.')}</p></section>
         <section id="travel"><h2>${t('住宿、交通及参会准备','Accommodation and travel')}</h2>
@@ -511,8 +516,8 @@ function meeting(v) {
           <dt>${t('拟主办单位','Proposed organizer')}</dt><dd>${c.name}</dd><dt>${t('拟承办单位','Proposed host')}</dt><dd>${t('澳门科技大学','Macau University of Science and Technology')}</dd><dt>${t('拟协办单位','Proposed co-organizers')}</dt><dd>${t('南方科技大学<br>广东省药理学会神经药理专委会','Southern University of Science and Technology<br>Neuropharmacology Committee of the Guangdong Pharmacological Society')}</dd></dl>
           <h3 class="committee-title">${t('大会组织','Conference leadership')}<small>${t('（拟定，待确认）','(proposed, subject to confirmation)')}</small></h3>
           <dl class="committee">
-            <div><dt>${t('大会主席','Conference Chairs')}</dt><dd>${t('黄聿 · 卞劲松 · 朱依谆','Yu Huang · Jinsong Bian · Yizhun Zhu')}</dd></div>
-            <div><dt>${t('组委会主席','Organizing Committee Chair')}</dt><dd>${t('朱依谆','Yizhun Zhu')}</dd></div>
+            <div><dt>${t('大会主席','Conference Chairs')}</dt><dd>${t('卞劲松 · 黄聿 · 朱依諄','Jinsong Bian · Yu Huang · Yi Zhun Zhu')}</dd></div>
+            <div><dt>${t('组委会主席','Organizing Committee Chair')}</dt><dd>${t('朱依諄','Yi Zhun Zhu')}</dd></div>
             <div><dt>${t('学术委员会主席','Academic Committee Chair')}</dt><dd>${t('汪南平','Nanping Wang')}</dd></div>
             <div><dt>${t('大会秘书长','Conference Secretary-General')}</dt><dd>${t('鲁昊骋','Haocheng Lu')}</dd></div>
           </dl>
@@ -601,7 +606,7 @@ function sponsorship(v) {
           <summary>${t('用邮件应用写信','Compose in a mail app')}</summary>
           <div class="contact-actions">${cite(enquiry(v,'sponsor'),t('会议赞助邮件','Sponsorship email'))}${cite(enquiry(v,'booth'),t('展位合作邮件','Exhibition email'))}</div>
         </details>
-        ${download(v,'ASVB2027-first-announcement.docx',t('下载第一轮通知','Download the first announcement'))}
+        ${download(v,announcementFile,t('下载第一轮通知','Download the first announcement'),'PDF')}
         <a class="facts-link" href="macao-2027.html">${t('查看澳门 2027 会议信息 →','Macao 2027 meeting details →')}</a>
       </aside></div>
   </main>`;
@@ -646,7 +651,7 @@ function credits(v) {
   const { t } = v;
   return `<main id="main" class="credits-page"><div class="wrap">${breadcrumb(v,v.c.resources)}${label(t('出处与署名','Sources & credits'))}<h1>${v.c.resources}</h1>
     <div class="credits-grid"><section><h2>${t('会议信息','Meeting sources')}</h2>
-      <p>${t('澳门会议内容依据《第十二届亚洲血管生物学学会会议第一轮通知》中英文修订稿。会期、场地及费用按第一轮通知的拟定状态列示。学会宗旨依据 2026 年修订的 ASVB 章程。','The Macao pages follow the bilingual first announcement for the 12th Scientific Meeting. Dates, venue and fees are presented as proposed. The description of the Society follows its bylaws revised in 2026.')}</p>
+      <p>${t('澳门会议内容依据《第十二届亚洲血管生物学学会会议第一轮通知》中英文三位主席签名版。会期、场地及费用按第一轮通知的拟定状态列示。学会宗旨依据 2026 年修订的 ASVB 章程。','The Macao pages follow the bilingual first announcement signed by the three chairs of the 12th Scientific Meeting. Dates, venue and fees are presented as proposed. The description of the Society follows its bylaws revised in 2026.')}</p>
       <ul class="source-list"><li>${cite(sources.firstMeeting,t('首届会议通知 · Acta Pharmacologica Sinica','Inaugural meeting announcement · Acta Pharmacologica Sinica'))}</li><li>${cite(sources.shanghai,t('第八届会议通知 · 上海交通大学医学院','Eighth meeting notice · Shanghai Jiao Tong University School of Medicine'))}</li><li>${t('第十届会后报道 · 广东省药理学会','10th meeting report · Guangdong Pharmacological Society')}</li><li>${cite(sources.interview,t('深圳会议讲者 Maik Gollasch 访谈 · Vessel Plus','Interview with Shenzhen meeting speaker Maik Gollasch · Vessel Plus'))}</li></ul>
       <h3 id="society-sources">${t('学会宗旨、历史与理事会','Mission, history and council')}</h3>
       <p>${t('学会宗旨依据 ASVB 章程第 II 条。创会地点及年份见第九届会议通知。第五至第八届会议概况、2014 年工作坊和 2018 年理事会提名依据 2018 年 11 月 3 日上海会员大会报告与议程。会员统计（截至 2026 年 6 月 11 日）、顾问委员会及近届理事名单依据 2025 年深圳和 2026 年新加坡会员大会记录。理事会规模、任期与专门委员会设置依据 2026 年 6 月 12 日通过的《理事会章程》。会员申请采用学会现行中英文《会员登记表》。','The mission follows Article II of the ASVB bylaws. The ninth meeting announcement records the founding year and place. The report and agenda of the 3 November 2018 Shanghai General Assembly document the fifth through eighth meetings, the 2014 workshop and the 2018 Council nominations. Membership figures as of 11 June 2026 and recent Advisory Committee and Council rosters draw on General Assembly records from Shenzhen (2025) and Singapore (2026). Council size, terms and standing committees follow the Council Bylaws adopted on 12 June 2026. Applicants use the Society’s current bilingual Membership Application Form.')}</p>
