@@ -798,13 +798,15 @@ dialog.lightbox::backdrop{background:rgba(7,18,30,.82)}
   .footer-main nav{gap:8px 18px}
   .footer-line{flex-wrap:wrap;font-size:.8rem;padding-top:13px}
 }
+@media(max-width:410px){
+  :lang(en) .brand-lockup>span{max-width:125px}
+}
 @media(max-width:370px){
   .wrap{width:calc(100% - 30px)}
   .header-tools{gap:6px}
   .brand-lockup>span,:lang(en) .brand-lockup>span{font-size:.66rem}
   .header-tools,.brand img{flex:none}
   .brand{flex:0 1 auto;min-width:0}
-  :lang(en) .brand-lockup>span{max-width:125px}
   .btn{padding-inline:12px}
   .home-hero .hero-actions .btn,.enquiry-actions .btn,.contact-actions .btn{width:100%}
   .materials-grid{grid-template-columns:1fr 1fr}
